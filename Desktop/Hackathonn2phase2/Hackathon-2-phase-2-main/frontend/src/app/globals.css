@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 194 20% 98%;
+    --foreground: 194 76% 10%;
+    --primary: 181 49% 43%;
+    --accent: 76 97% 61%;
+    --radius: 1.25rem;
+  }
+ 
+  .dark {
+    --background: 222 47% 2%;
+    --foreground: 213 31% 91%;
+    --card: 222 47% 4%;
+    --primary: 181 49% 43%;
+    --accent: 76 97% 61%;
+    --border: 217 32% 12%;
+  }
+}
+ 
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+@layer components {
+  /* High Profile Transitions */
+  .animate-gradient {
+    background-size: 200% auto;
+    animation: text-shine 3s linear infinite;
+  }
+
+  /* Glassmorphism Preset */
+  .glass-card {
+    @apply backdrop-blur-2xl bg-white/[0.02] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)];
+  }
+
+  .animate-fade-in-up {
+    animation: fade-up 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+}
+
+/* ADVANCED KEYFRAMES */
+@keyframes text-shine {
+  to { background-position: 200% center; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 4s ease-in-out infinite;
+}
+
+/* CUSTOM SCROLLBAR FOR ENTERPRISE APPS */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full border-[3px] border-solid border-[#020617] hover:bg-primary/50 transition-colors;
+}
+
+/* FOCUS RINGS */
+input:focus, select:focus, textarea:focus {
+  @apply ring-2 ring-primary/40 border-primary shadow-[0_0_25px_rgba(var(--primary),0.2)];
+  outline: none;
+}
